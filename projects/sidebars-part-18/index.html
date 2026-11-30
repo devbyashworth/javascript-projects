@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sidebars</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Phosphor Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="profile">
+          <img src="" alt="" class="avatar" />
+          <button type="button" id="collapse-btn" class="collapse-btn">
+            <i class="icon" data-lucide="panel-left"></i>
+          </button>
+        </div>
+        <input type="text" name="" id="" placeholder="Search dashboard" />
+        <nav>
+          <input type="radio" name="nav" id="nav-1" class="nav-radio" checked />
+          <label for="nav-1" class="item">
+            <i class="icon" data-lucide="layout-dashboard"></i>
+            <p>Overview</p>
+          </label>
+          <input type="radio" name="nav" id="nav-2" class="nav-radio" checked />
+          <label for="nav-2" class="item">
+            <i class="icon" data-lucide="vitals"></i>
+            <p>Vitals</p>
+          </label>
+          <input type="radio" name="nav" id="nav-3" class="nav-radio" checked />
+          <label for="nav-3" class="item">
+            <i class="icon" data-lucide="patient"></i>
+            <p>Patients</p>
+          </label>
+          <input type="radio" name="nav" id="nav-4" class="nav-radio" checked />
+          <label for="nav-4" class="item">
+            <i class="icon" data-lucide="appointments"></i>
+            <p>Appointments</p>
+          </label>
+
+          <hr />
+
+          <input type="radio" name="nav" id="nav-5" class="nav-radio" checked />
+          <label for="nav-5" class="item">
+            <i class="icon" data-lucide="medications"></i>
+            <p>Medications</p>
+            <span class="badge">2</span>
+          </label>
+
+          <input type="radio" name="nav" id="nav-6" class="nav-radio" checked />
+          <label for="nav-6" class="item">
+            <i class="icon" data-lucide="results"></i>
+            <p>Lab Results</p>
+          </label>
+
+          <input type="radio" name="nav" id="nav-7" class="nav-radio" checked />
+          <label for="nav-7" class="item">
+            <i class="icon" data-lucide="plans"></i>
+            <p>Care Plans</p>
+          </label>
+
+          <hr />
+        </nav>
+
+        <div class="actions">
+          <button
+            type="button"
+            class="action"
+            id="theme-btn"
+            aria-pressed="false"
+            aria-label="Toggle theme"
+          >
+            <i class="icon moon" data-lucide="moon"></i>
+            <i class="icon sun" data-lucide="sun"></i>
+          </button>
+          <button
+            type="button"
+            class="action"
+            id="settings"
+            aria-label="Settings"
+          >
+            <i class="icon" data-lucide="settings"></i>
+          </button>
+          <button type="button" class="action" id="add" aria-label="Add">
+            <i class="icon" data-lucide="add"></i>
+          </button>
+          <button type="button" class="action" id="logout" aria-label="Logout">
+            <i class="icon" data-lucide="logout"></i>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://unpkg.com/lucide@1.46.0"></script>
+    <script src="script"></script>
+  </body>
+</html>
