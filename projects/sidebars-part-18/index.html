@@ -3,111 +3,160 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sidebars</title>
+
+    <meta name="theme-color" content="#eef0f4" />
+    <meta name="description" content="Modern responsive dashboard sidebar." />
+
+    <title>Dashboard Sidebar</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Phosphor Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
-    />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
+
   <body>
     <div class="page">
-      <aside class="sidebar">
+      <aside class="sidebar" id="sidebar">
+        <!-- Profile -->
         <div class="profile">
-          <img src="" alt="" class="avatar" />
-          <button type="button" id="collapse-btn" class="collapse-btn">
-            <i class="icon" data-lucide="panel-left"></i>
+          <img
+            src="https://ui-avatars.com/api/?name=User&background=463eda&color=fff"
+            alt="User profile"
+            class="avatar"
+          />
+
+          <button
+            type="button"
+            id="collapse-btn"
+            class="collapse-btn"
+            aria-label="Expand sidebar"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <i data-lucide="panel-left"></i>
           </button>
         </div>
-        <input type="text" name="" id="" placeholder="Search dashboard" />
-        <nav>
-          <input type="radio" name="nav" id="nav-1" class="nav-radio" checked />
-          <label for="nav-1" class="item">
-            <i class="icon" data-lucide="layout-dashboard"></i>
-            <p>Overview</p>
-          </label>
-          <input type="radio" name="nav" id="nav-2" class="nav-radio" checked />
-          <label for="nav-2" class="item">
-            <i class="icon" data-lucide="vitals"></i>
-            <p>Vitals</p>
-          </label>
-          <input type="radio" name="nav" id="nav-3" class="nav-radio" checked />
-          <label for="nav-3" class="item">
-            <i class="icon" data-lucide="patient"></i>
-            <p>Patients</p>
-          </label>
-          <input type="radio" name="nav" id="nav-4" class="nav-radio" checked />
-          <label for="nav-4" class="item">
-            <i class="icon" data-lucide="appointments"></i>
-            <p>Appointments</p>
-          </label>
+
+        <!-- Search -->
+        <div class="search">
+          <i data-lucide="search" class="search-icon"></i>
+
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search dashboard"
+            aria-label="Search navigation"
+          />
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Main navigation">
+          <div class="nav-group">
+            <button class="item active" data-page="overview">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Overview</span>
+            </button>
+
+            <button class="item" data-page="vitals">
+              <i data-lucide="activity"></i>
+              <span>Vitals</span>
+            </button>
+
+            <button class="item" data-page="patients">
+              <i data-lucide="users"></i>
+              <span>Patients</span>
+            </button>
+
+            <button class="item" data-page="appointments">
+              <i data-lucide="calendar-days"></i>
+              <span>Appointments</span>
+            </button>
+          </div>
 
           <hr />
 
-          <input type="radio" name="nav" id="nav-5" class="nav-radio" checked />
-          <label for="nav-5" class="item">
-            <i class="icon" data-lucide="medications"></i>
-            <p>Medications</p>
-            <span class="badge">2</span>
-          </label>
+          <div class="nav-group">
+            <button class="item" data-page="medications">
+              <i data-lucide="pill"></i>
+              <span>Medications</span>
+              <span class="badge">2</span>
+            </button>
 
-          <input type="radio" name="nav" id="nav-6" class="nav-radio" checked />
-          <label for="nav-6" class="item">
-            <i class="icon" data-lucide="results"></i>
-            <p>Lab Results</p>
-          </label>
+            <button class="item" data-page="results">
+              <i data-lucide="file-chart-column"></i>
+              <span>Lab Results</span>
+            </button>
 
-          <input type="radio" name="nav" id="nav-7" class="nav-radio" checked />
-          <label for="nav-7" class="item">
-            <i class="icon" data-lucide="plans"></i>
-            <p>Care Plans</p>
-          </label>
+            <button class="item" data-page="plans">
+              <i data-lucide="clipboard-list"></i>
+              <span>Care Plans</span>
+            </button>
+          </div>
 
           <hr />
         </nav>
 
+        <!-- Actions -->
         <div class="actions">
           <button
             type="button"
-            class="action"
+            class="action theme-btn"
             id="theme-btn"
+            aria-label="Switch to dark theme"
             aria-pressed="false"
-            aria-label="Toggle theme"
           >
-            <i class="icon moon" data-lucide="moon"></i>
-            <i class="icon sun" data-lucide="sun"></i>
+            <i data-lucide="moon" class="moon"></i>
+            <i data-lucide="sun" class="sun"></i>
           </button>
+
           <button
             type="button"
             class="action"
-            id="settings"
+            id="settings-btn"
             aria-label="Settings"
+            title="Settings"
           >
-            <i class="icon" data-lucide="settings"></i>
+            <i data-lucide="settings"></i>
           </button>
-          <button type="button" class="action" id="add" aria-label="Add">
-            <i class="icon" data-lucide="add"></i>
+
+          <button
+            type="button"
+            class="action"
+            id="add-btn"
+            aria-label="Add new item"
+            title="Add"
+          >
+            <i data-lucide="plus"></i>
           </button>
-          <button type="button" class="action" id="logout" aria-label="Logout">
-            <i class="icon" data-lucide="logout"></i>
+
+          <button
+            type="button"
+            class="action"
+            id="logout-btn"
+            aria-label="Logout"
+            title="Logout"
+          >
+            <i data-lucide="log-out"></i>
           </button>
         </div>
       </aside>
-    </div>
 
-    <script src="https://unpkg.com/lucide@1.46.0"></script>
-    <script src="script"></script>
+      <!-- Main Content -->
+      <main class="main-content">
+        <h1 id="page-title">Overview</h1>
+        <p>Welcome to your dashboard.</p>
+      </main>
+    </div>
   </body>
 </html>
