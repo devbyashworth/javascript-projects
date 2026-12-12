@@ -1,0 +1,271 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  /* background-color: #0f1117; */
+  font-family: "Poppins", sans-serif;
+}
+
+.card {
+  --wedge: 71deg;
+  --card-w: 660px;
+  --card-h: 520px;
+  --wedge-inset: 182px;
+  ---wedge-drop: 150px;
+  --color-card: #fefefe;
+  --color-muted: #a7a7ad;
+  --color-field: #f4f4f7;
+  --color-border: #d3d3dc;
+  --color-primary: #755eff;
+  --bg-reach: calc(var(--card-w) + var(--card-h));
+  --pivot-shift: calc(var(---wedge-drop) / tan(var(--wedge)));
+
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  width: var(--card-w);
+  height: var(--card-h);
+  background: var(--color-card);
+  box-shadow: 0 12px 80px rgba(0, 0, 0, 0.12);
+}
+
+.card-bg {
+  position: absolute;
+  top: auto;
+  z-index: 2;
+  bottom: calc(var(---wedge-drop) * -1);
+  left: calc(var(--wedge-inset) - var(--pivot-shift) - var(--bg-reach));
+  transform-origin: var(--bg-reach) 100%;
+  background: var(--color-primary);
+  width: calc(var(--bg-reach) * 2);
+  rotate: calc(var(--wedge) * -1);
+  height: var(--bg-reach);
+}
+
+.card-bg-2 {
+  opacity: 0;
+  right: auto;
+  rotate: 90deg;
+  transform-origin: var(--bg-reach) 100%;
+  left: calc(
+    var(--card-w) - var(--wedge-inset) + var(--pivot-shift) - var(--bg-reach)
+  );
+}
+
+.switch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 50%;
+  display: grid;
+  padding-top: 64px;
+  align-content: start;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.switch.login {
+  translate: 100% 0;
+}
+
+.switch .switch-btn {
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 32px;
+  border: 2px solid #f9f9f9;
+  background: transparent;
+  white-space: nowrap;
+  color: #f9f9f9;
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background 0.25s,
+    border-color 0.25s;
+}
+
+.switch :is(.switch-btn, .switch-brand) {
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    translate 0.3s;
+}
+
+.switch.register :is(.switch-btn, .switch-brand) {
+  translate: calc(var(--card-w) / 2) 0;
+}
+
+.card:not(.register) .switch.login .switch-btn,
+.card.register .switch.register .switch-btn {
+  pointer-events: none;
+}
+
+.switch .switch-btn:hover {
+  background: #f9f9f9;
+  border-color: #f9f9f9;
+  color: var(--color-primary);
+}
+
+.form {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+
+.form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  width: 282px;
+  padding-inline: 12px;
+  transition: 0.3s;
+}
+
+.form.register {
+  translate: 100% 0;
+}
+
+.form.register form {
+  translate: 320px 0;
+}
+
+.form.login form {
+  translate: -320px 0;
+}
+
+.card:not(.register) .form.login form,
+.card.register .form.register form {
+  opacity: 1;
+  translate: 0;
+  transition: 0.4s 0.8s;
+}
+
+.card.has-toggled:not(.register) .card-bg-1 {
+  animation: card-bg-register 1.2s both;
+}
+
+.card.has-toggled.register .card-bg-1 {
+  animation: card-bg-login 1.2s both;
+}
+
+.card.has-toggled:not(.register) .card-bg-2 {
+  animation: card-bg-2-register 1.2s both;
+}
+
+.card.has-toggled.register .card-bg-2 {
+  animation: card-bg-2-login 1.2s both;
+}
+
+.card:not(.has-toggled) .card-bg-1 {
+  opacity: 0;
+}
+
+.card:not(.has-toggled) .card-bg-2 {
+  opacity: 1;
+  rotate: var(--wedge);
+}
+
+.card:not(.register) .switch.login :is(.switch-btn, .switch-brand),
+.card-register .switch.register :is(.switch-btn, .switch-brand) {
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.3s 0.85s,
+    translate 0.3s 0.85s;
+}
+
+@keyframes card-bg-register {
+  0% {
+    rotate: calc(var(--wedge) * -1);
+  }
+  50% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    roate: 0deg;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes card-bg-login {
+  0% {
+    opacity: 0;
+    rotate: 0deg;
+  }
+  49% {
+    opacity: 0;
+    rotate: 0deg;
+  }
+  49.01% {
+    opacity: 1;
+    rotate: 0deg;
+  }
+  50% {
+    rotate: 0deg;
+  }
+  100% {
+    opacity: 1;
+    rotate: calc(var(--wedge) * -1);
+  }
+}
+
+@keyframes card-bg-2-register {
+  0% {
+    opacity: 0;
+    rotate: 0deg;
+  }
+  49% {
+    opacity: 0;
+    rotate: 0deg;
+  }
+  49.1% {
+    opacity: 0;
+    roate: 0deg;
+  }
+  50% {
+    rotate: 0deg;
+  }
+  100% {
+    opacity: 1;
+    rotate: var(--wedge);
+  }
+}
+
+@keyframes card-bg-login {
+  0% {
+    opacity: 1;
+    rotate: var(--wedge);
+  }
+  50%,
+  100% {
+    opacity: 1;
+    rotate: 0deg;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
