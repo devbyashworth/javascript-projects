@@ -3,10 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Logins</title>
+
+    <meta
+      name="description"
+      content="A modern login and registration interface."
+    />
+
+    <title>Dev | Login & Register</title>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -19,41 +27,219 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
+
   <body>
-    <div class="card">
-      <div class="card-bg card-bg-1"></div>
-      <div class="card-bg card-bg-2"></div>
-      <div class="switch login">
-        <img src="" alt="" class="logo" />
-        <button type="button" class="switch-btn">
-          Sign up
-          <span class="material-symbols-outlined" aria-hidden="true">
-            arrow_forward
-          </span>
-        </button>
-      </div>
-      <div class="switch register">
+    <main class="card" id="auth-card">
+      <!-- Decorative background -->
+      <div class="card-bg" aria-hidden="true"></div>
+
+      <!-- Login branding / switch -->
+      <section class="switch login">
         <div class="switch-brand">
-          <img src="" alt="" class="logo" />
+          <span class="logo">D</span>
           <span class="brand">Dev</span>
         </div>
-        <button type="button" class="switch-btn">
-          Login
-          <span class="material-symbols-outlined" aria-hidden="true">
-            arrow_forward
-          </span>
-        </button>
-      </div>
-      <div class="form login">
-        <!-- Please add form code  -->
-        <form action="#"></form>
-      </div>
-      <div class="form register">
-        <!-- Please add form code   -->
-        <form action="#"></form>
-      </div>
-    </div>
-    <script src="script.js"></script>
+
+        <div class="switch-content">
+          <h2>New here?</h2>
+          <p>Create an account and start your journey with us.</p>
+
+          <button type="button" class="switch-btn" data-switch="register">
+            Sign up
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Register branding / switch -->
+      <section class="switch register">
+        <div class="switch-brand">
+          <span class="logo">D</span>
+          <span class="brand">Dev</span>
+        </div>
+
+        <div class="switch-content">
+          <h2>Welcome back!</h2>
+          <p>
+            Already have an account? Sign in and continue where you left off.
+          </p>
+
+          <button type="button" class="switch-btn" data-switch="login">
+            Login
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Login form -->
+      <section class="form login">
+        <form id="login-form" novalidate>
+          <div class="form-heading">
+            <h1>Welcome back</h1>
+            <p>Enter your details to access your account.</p>
+          </div>
+
+          <div class="input-group">
+            <label for="login-email">Email address</label>
+            <div class="input-wrapper">
+              <i class="ph ph-envelope" aria-hidden="true"></i>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <i class="ph ph-lock" aria-hidden="true"></i>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+                minlength="8"
+              />
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+
+            <a href="#" class="forgot-password" id="forgot-password">
+              Forgot password?
+            </a>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Login
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <p
+            class="form-message"
+            id="login-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <p class="form-footer">
+            Don't have an account?
+            <button type="button" class="text-switch" data-switch="register">
+              Sign up
+            </button>
+          </p>
+        </form>
+      </section>
+
+      <!-- Registration form -->
+      <section class="form register">
+        <form id="register-form" novalidate>
+          <div class="form-heading">
+            <h1>Create account</h1>
+            <p>Join us by creating your account below.</p>
+          </div>
+
+          <div class="input-group">
+            <label for="register-name">Full name</label>
+            <div class="input-wrapper">
+              <i class="ph ph-user" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="register-name"
+                name="name"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+                minlength="2"
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="register-email">Email address</label>
+            <div class="input-wrapper">
+              <i class="ph ph-envelope" aria-hidden="true"></i>
+              <input
+                type="email"
+                id="register-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="register-password">Password</label>
+            <div class="input-wrapper">
+              <i class="ph ph-lock" aria-hidden="true"></i>
+              <input
+                type="password"
+                id="register-password"
+                name="password"
+                placeholder="Minimum 8 characters"
+                autocomplete="new-password"
+                required
+                minlength="8"
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="confirm-password">Confirm password</label>
+            <div class="input-wrapper">
+              <i class="ph ph-lock-key" aria-hidden="true"></i>
+              <input
+                type="password"
+                id="confirm-password"
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                required
+                minlength="8"
+              />
+            </div>
+          </div>
+
+          <label class="remember terms">
+            <input type="checkbox" id="terms" required />
+            <span>I agree to the terms and conditions.</span>
+          </label>
+
+          <button type="submit" class="submit-btn">
+            Create account
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <p
+            class="form-message"
+            id="register-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <p class="form-footer">
+            Already have an account?
+            <button type="button" class="text-switch" data-switch="login">
+              Login
+            </button>
+          </p>
+        </form>
+      </section>
+    </main>
   </body>
 </html>
