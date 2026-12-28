@@ -1,0 +1,147 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  color: #22222f;
+  background: #f1f1f8;
+  font-family: "Euclid Circular B", "Poppins";
+}
+
+.form {
+  opacity: 0;
+}
+
+.card {
+  position: relative;
+  width: 660px;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fefefe;
+  border: 8px solid #fefefe;
+  box-shadow: 0 12px 80px rgba(41, 30, 113, 0.12);
+}
+
+.card.login .card-bg {
+  translate: 100% 0;
+}
+
+.card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 50%;
+  translate: 0 0;
+  border-radius: 20px;
+  background: url() center/cover no-repeat;
+  transition: 0.65s ease-in-out;
+}
+
+.hero,
+.form {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: 0.65s ease-in-out;
+}
+
+.hero h2,
+.hero p {
+  opacity: 0;
+  transition: opacity 0.65s ease-in-out;
+}
+
+.card.login .hero.login h2,
+.card:not(.login) .hero.register h2 {
+  opacity: 1;
+}
+
+.card.login .hero.login p,
+.card:not(.login) .hero.register p {
+  opacity: 0.85;
+}
+
+.hero.register,
+.form.register {
+  translate: -100% 0;
+}
+
+.hero.login,
+.form.login {
+  translate: 100% 0;
+}
+
+.hero.login,
+.form.register {
+  left: 50%;
+}
+
+.card.login :is(.hero.login, .form.login),
+.card:not(.login) :is(.hero.register, .form.register) {
+  opacity: 1;
+  translate: none;
+  visibility: visible;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #f9f9f9;
+  padding: 0 24px;
+  z-index: 3;
+  gap: 16px;
+}
+
+h2 {
+  margin: 0;
+  font-weight: 500;
+}
+
+.hero p {
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+
+.hero button {
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 12px 40px;
+  border-radius: 32px;
+  letter-spacing: 1px;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  background: #fefefe;
+  padding: 32px;
+  z-index: 1;
+  gap: 20px;
+}
