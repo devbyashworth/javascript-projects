@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Logins</title>
+
+    <meta
+      name="description"
+      content="Sign in or create an account to track your workouts and progress."
+    />
+
+    <meta name="theme-color" content="#f1f1f8" />
+
+    <title>Login & Registration</title>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,29 +28,279 @@
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
     />
 
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css" />
+
+    <!-- JavaScript -->
     <script src="script.js" defer></script>
   </head>
+
   <body>
-    <div class="card login">
-      <div class="card-bg"></div>
-      <div class="hero-register">
-        <h2>Your week so far</h2>
-        <p>Sign in to see how ...</p>
-        <button type="button" class="switch-btn">LOGIN</button>
-      </div>
-      <div class="form register">
-        <!-- form code on GitHub   -->
-      </div>
-      <div class="hero login">
-        <h2>Start tracking</h2>
-        <p>Log workouts and ...</p>
-        <button type="button" class="switch-btn">SIGN UP</button>
-      </div>
-      <div class="form login">
-        <!-- form code on GitHub  -->
-      </div>
-    </div>
-    <script src="script.js"></script>
+    <main class="auth-container">
+      <section class="card is-login" aria-label="Account authentication">
+        <!-- Decorative Background Panel -->
+        <div class="card-bg" aria-hidden="true"></div>
+
+        <!-- Visual Panel -->
+        <aside class="visual-panel">
+          <div class="visual-content visual-login">
+            <span class="eyebrow">YOUR FITNESS JOURNEY</span>
+
+            <h2>Start tracking.</h2>
+
+            <p>
+              Log workouts, monitor your progress, and build healthier habits
+              one day at a time.
+            </p>
+
+            <button type="button" class="switch-btn" data-switch="register">
+              CREATE ACCOUNT
+              <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="visual-content visual-register">
+            <span class="eyebrow">WELCOME BACK</span>
+
+            <h2>Your week so far.</h2>
+
+            <p>
+              Your fitness journey continues here. Sign in to see your progress
+              and stay motivated.
+            </p>
+
+            <button type="button" class="switch-btn" data-switch="login">
+              SIGN IN
+              <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <span class="visual-decoration" aria-hidden="true">
+            <i class="ph ph-activity"></i>
+          </span>
+        </aside>
+
+        <!-- Forms Panel -->
+        <div class="form-panel">
+          <!-- Login Form -->
+          <form class="auth-form login-form active" id="loginForm" novalidate>
+            <div class="form-heading">
+              <span class="form-icon">
+                <i class="ph ph-user-circle" aria-hidden="true"></i>
+              </span>
+
+              <h1>Welcome back</h1>
+
+              <p>Enter your details to access your account.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="loginEmail">Email address</label>
+
+              <div class="input-wrapper">
+                <i class="ph ph-envelope" aria-hidden="true"></i>
+
+                <input
+                  type="email"
+                  id="loginEmail"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+
+              <div class="input-wrapper">
+                <i class="ph ph-lock" aria-hidden="true"></i>
+
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="password-toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                  data-target="loginPassword"
+                >
+                  <i class="ph ph-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-label">
+                <input type="checkbox" name="remember" />
+                <span>Remember me</span>
+              </label>
+
+              <a href="#forgot-password" class="forgot-link">
+                Forgot password?
+              </a>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              Sign in
+              <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </button>
+
+            <p class="form-status" role="status" aria-live="polite"></p>
+
+            <p class="form-alternative">
+              Don't have an account?
+              <button type="button" data-switch="register">Sign up</button>
+            </p>
+          </form>
+
+          <!-- Registration Form -->
+          <form
+            class="auth-form register-form"
+            id="registerForm"
+            novalidate
+            inert
+          >
+            <div class="form-heading">
+              <span class="form-icon">
+                <i class="ph ph-user-plus" aria-hidden="true"></i>
+              </span>
+
+              <h1>Create account</h1>
+
+              <p>Start your fitness journey with us.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="registerName">Full name</label>
+
+              <div class="input-wrapper">
+                <i class="ph ph-user" aria-hidden="true"></i>
+
+                <input
+                  type="text"
+                  id="registerName"
+                  name="name"
+                  placeholder="Your full name"
+                  autocomplete="name"
+                  minlength="2"
+                  required
+                />
+              </div>
+
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="registerEmail">Email address</label>
+
+              <div class="input-wrapper">
+                <i class="ph ph-envelope" aria-hidden="true"></i>
+
+                <input
+                  type="email"
+                  id="registerEmail"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="registerPassword">Password</label>
+
+              <div class="input-wrapper">
+                <i class="ph ph-lock" aria-hidden="true"></i>
+
+                <input
+                  type="password"
+                  id="registerPassword"
+                  name="password"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="password-toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                  data-target="registerPassword"
+                >
+                  <i class="ph ph-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm password</label>
+
+              <div class="input-wrapper">
+                <i class="ph ph-lock-key" aria-hidden="true"></i>
+
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  placeholder="Confirm your password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+              </div>
+
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <label class="checkbox-label terms-label">
+              <input type="checkbox" name="terms" required />
+
+              <span>
+                I agree to the
+                <a href="#terms">Terms of Service</a>
+                and
+                <a href="#privacy">Privacy Policy</a>.
+              </span>
+            </label>
+
+            <button type="submit" class="submit-btn">
+              Create account
+              <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </button>
+
+            <p class="form-status" role="status" aria-live="polite"></p>
+
+            <p class="form-alternative">
+              Already have an account?
+              <button type="button" data-switch="login">Sign in</button>
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <p class="page-footer">
+        &copy; <span id="year"></span> All rights reserved.
+      </p>
+    </main>
   </body>
 </html>
